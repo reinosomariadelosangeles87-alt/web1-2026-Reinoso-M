@@ -1,9 +1,9 @@
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from sqlalchemy import select
-from sqlalchemy.exc import OperationalError
+from .routers import tickets
 
 from .config import settings
 from .database import Base, SessionLocal, engine
@@ -47,3 +47,7 @@ app = FastAPI(title="HelpDesk API", lifespan=lifespan)
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+api = APIRouter(prefix="/api")
+api.include_router(tickets.router)
+app.include_router(api)
