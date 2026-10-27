@@ -31,6 +31,10 @@ class UserOut(ORM):
     email: str
     role: Role
     is_active: bool
+    
+class UserUpdate(BaseModel):
+    role: Role | None = None
+    is_active: bool | None = None
 
 
 class TokenOut(BaseModel):
