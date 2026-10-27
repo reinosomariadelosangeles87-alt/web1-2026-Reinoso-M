@@ -1,8 +1,8 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from .models import Priority, TicketStatus
+from .models import Priority, Role, TicketStatus
 
 
 class ORM(BaseModel):
@@ -13,6 +13,30 @@ class ORM(BaseModel):
 class AuthorOut(ORM):
     id: int
     name: str
+    
+class RegisterIn(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=72)  # bcrypt ignora más de 72 bytes
+
+
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserOut(ORM):
+    id: int
+    name: str
+    email: str
+    role: Role
+    is_active: bool
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
 
 
 class TicketIn(BaseModel):

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from sqlalchemy import select
 from .routers import tickets
+from .routers import auth, tickets
 
 from .config import settings
 from .database import Base, SessionLocal, engine
@@ -51,3 +52,5 @@ def health():
 api = APIRouter(prefix="/api")
 api.include_router(tickets.router)
 app.include_router(api)
+api.include_router(auth.router)
+api.include_router(tickets.router)
