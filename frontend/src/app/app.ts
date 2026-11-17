@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { RouterOutlet} from '@angular/router';
-import { Tickets } from './pages/tickets/tickets';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet, Tickets],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly appName = 'HelpDesk';
+  appName = 'HelpDesk';
 }
