@@ -9,5 +9,6 @@ class Settings(BaseSettings):
     admin_password: str
     secret_key: str
     access_token_expire_minutes: int = 60
+    cors_origins: str = "http://localhost:4200"
 
 settings = Settings()
