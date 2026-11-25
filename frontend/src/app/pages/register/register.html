@@ -7,7 +7,10 @@
       Contraseña 
       <input type="password" name="password" [(ngModel)]="password" required minlength="8" />
     </label>
-    <button>Registrarme</button>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button [disabled]="loading()">Registrarme</button>
   </form>
   <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
 </div>
