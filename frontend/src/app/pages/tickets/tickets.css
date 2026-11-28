@@ -1,3 +1,6 @@
 .ticket-desc {
   color: #64748b;
 }
+td select {
+  padding: 4px 8px;
+}
