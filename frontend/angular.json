@@ -64,10 +64,11 @@
           },
           "defaultConfiguration": "development"
         },
-        "test": {
-          "builder": "@angular/build:unit-test"
+        "test": { "builder": "@angular-devkit/build-angular:vitest", 
+        "options": 
+        { "setupFiles": ["src/test-setup.ts"] } }
         }
       }
     }
   }
-}
+
