@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Simulamos localStorage para que las pruebas corran en Node.js (GitHub Actions)
 const localStorageMock = (() => {
   let store: Record<string, string> = {};
