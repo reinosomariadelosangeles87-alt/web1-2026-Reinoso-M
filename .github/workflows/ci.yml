@@ -16,6 +16,6 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-          - run: echo "API_URL=http://localhost:8000/api" > src/environments/environment.ts
+      - run: echo "API_URL=http://localhost:8000/api" > src/environments/environment.ts
       - run: npx ng test --watch=false
       - run: npx ng build
