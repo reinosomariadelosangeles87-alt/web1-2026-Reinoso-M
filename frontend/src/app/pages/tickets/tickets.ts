@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ApiService } from '../../Core/api.service';
-import { AuthService } from '../../Core/auth.service';
-import { Priority, Ticket, TicketStatus } from '../../Core/models';
+import { ApiService } from '../../core/api.service';
+import { AuthService } from '../../core/auth.service';
+import { Priority, Ticket, TicketStatus } from '../../core/models';
 
 @Component({
   imports: [FormsModule, DatePipe],

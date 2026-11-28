@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ApiService } from '../../Core/api.service';
-import { AuthService } from '../../Core/auth.service';
-import { Role, User } from '../../Core/models';
+import { ApiService } from '../../core/api.service';
+import { AuthService } from '../../core/auth.service';
+import { Role, User } from '../../core/models';
 
 @Component({
   imports: [FormsModule],

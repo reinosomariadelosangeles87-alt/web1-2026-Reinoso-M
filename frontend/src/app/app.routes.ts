@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './Core/auth-guard';     // <-- 1. Agrega esta
-import { roleGuard } from './Core/role-guard';     // <-- 2. Agrega esta
+import { authGuard } from './core/auth-guard';     // <-- 1. Agrega esta
+import { roleGuard } from './core/role-guard';     // <-- 2. Agrega esta
 
 export const routes: Routes = [
   { path: 'login', loadComponent: () => import('./pages/login/login').then((m) => m.Login) },

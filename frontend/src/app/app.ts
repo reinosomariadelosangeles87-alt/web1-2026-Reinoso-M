@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AuthService } from './Core/auth.service';
+import { AuthService } from './core/auth.service';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
